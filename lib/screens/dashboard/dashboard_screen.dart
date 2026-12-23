@@ -5,10 +5,11 @@ import '../../widgets/task_preview_card.dart';
 
 class DashboardScreen extends StatefulWidget {
   final String? userName;
-
+  final ValueChanged<int>? onTabChanged;
   const DashboardScreen({
     super.key,
     this.userName,
+    this.onTabChanged,
   });
 
   @override
@@ -292,15 +293,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       ),
                       TextButton(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Tasks page will be available soon',
-                              ),
-                            ),
-                          );
-                        },
+                       onPressed: () {
+                            widget.onTabChanged?.call(1);
+                          },
                         child: const Text(
                           'See All →',
                           style: TextStyle(
@@ -382,14 +377,8 @@ else
                           icon: Icons.style_rounded,
                           backgroundColor: AppColors.lavender,
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Flashcards page will be available soon',
-                                ),
-                              ),
-                            );
-                          },
+                                    widget.onTabChanged?.call(2);
+                                  },
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -400,14 +389,8 @@ else
                           icon: Icons.timer_rounded,
                           backgroundColor: AppColors.mint,
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Pomodoro page will be available soon',
-                                ),
-                              ),
-                            );
-                          },
+                              widget.onTabChanged?.call(3);
+                            },
                         ),
                       ),
                     ],
@@ -549,44 +532,7 @@ else
         ),
       ),
 
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        onTap: (index) {
-          if (index != 0) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  '${['Home', 'Tasks', 'Flashcards', 'Pomodoro'][index]} page will be available soon',
-                ),
-              ),
-            );
-          }
-        },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textSecondary,
-        selectedFontSize: 12,
-        unselectedFontSize: 12,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_rounded),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.check_circle_outline_rounded),
-            label: 'Tasks',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.style_rounded),
-            label: 'Flashcards',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.timer_rounded),
-            label: 'Pomodoro',
-          ),
-        ],
-      ),
+      
     );
   }
 }

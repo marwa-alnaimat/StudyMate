@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/theme/app_theme.dart';
-import 'screens/dashboard/dashboard_screen.dart';
+import 'navigation/main_navigation.dart';
 import 'screens/welcome/welcome_screen.dart';
 
 void main() {
@@ -64,7 +64,7 @@ class _AppEntryPointState extends State<AppEntryPoint> {
           return const WelcomeScreen();
         }
 
-        return DashboardScreen(userName: name);
+       return MainNavigation(userName: name);
       },
     );
   }
