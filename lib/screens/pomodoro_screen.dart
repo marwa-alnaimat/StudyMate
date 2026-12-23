@@ -14,6 +14,9 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
 
   Timer? timer;
 
+  // Scroll Controller
+  final ScrollController _scrollController = ScrollController();
+
   int selectedMode = 0;
   int remainingSeconds = 1500;
   int completedSessions = 0;
@@ -127,6 +130,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
   @override
   void dispose() {
     timer?.cancel();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -134,8 +138,12 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scrollbar(
+        controller: _scrollController,
         thumbVisibility: true,
+        interactive: true,
         child: SingleChildScrollView(
+          controller: _scrollController,
+          scrollDirection: Axis.vertical,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             children: [
@@ -390,3 +398,6 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
     );
   }
 }
+
+
+
